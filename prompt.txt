@@ -1,0 +1,27 @@
+BUILD PROMPT — Shortest Path Blitz (make.fun free bounty)
+Scheduled watch run Wed 2026-12-09 15:31 +08 (job makefun-new-bounty-watch).
+
+Bounty: u-hamsyh-shortest-path-blitz-fastest-solver-wins-2c8a95d6
+Title: "Shortest Path Blitz: Fastest Solver Wins" — $2.00, FREE entry (entry_fee null).
+Page: https://make.fun/bounty/u-hamsyh-shortest-path-blitz-fastest-solver-wins-2c8a95d6
+Entries close: Sun 13 Dec 2026 07:00 +08 (2026-12-12T23:00:00Z). Result due: Mon 4 Jan 2027 11:00 +08.
+Status: OPEN since 2026-12-09T07:27:01Z (published + escrow funded); 0 submissions so far. Building now is inside the window.
+
+Task: Python 3.13 program that answers single-source shortest path queries on large sparse directed graphs with non-negative integer edge weights. Input on stdin: one line N M Q, then M lines "u v w" (directed edge u->v weight w), then Q lines "s t" (query). For every query output one line: exact minimum total weight from s to t, or -1 when unreachable. Hidden tests decide the board: an entry must answer EVERY case exactly; among exact entries the least CPU time (trimmed mean of 5 timed runs, net of a do-nothing control) wins. Two graded runs must write identical bytes. Repo must total at most 1 MiB. No network in sandbox, no compiled/binary/minified files, no WebAssembly/native modules. Program runs as committed source.
+
+Workdir: ~/workspace/makefun-u-hamsyh-shortest-path-blitz-fastest-solver-wins-2c8a95d6
+Kit dir: ~/workspace/makefun-u-hamsyh-shortest-path-blitz-fastest-solver-wins-2c8a95d6-kit
+Repo name (fixed): makefun-shortest-path-blitz (owner Rezzrizz25, do NOT create the repo — the parent run does that via browser)
+
+Steps:
+1. Read ~/workspace/custom-skills/makefun_bounty_entry/SKILL.md FIRST and follow it.
+2. Download the kit for this slug (use the make.fun CLI the way prior runs did — see the kit CLI in ~/workspace/makefun-u-jefflie-two-sentence-ai-horror-6a5a2df9-kit/*/cli/makefun.mjs --help, e.g. `new <slug>`; verify kit.json competition == this slug).
+3. Write main.py: fast input via sys.stdin.buffer.read().split(), adjacency lists, group queries by source, one Dijkstra (heapq) per distinct source, early exit when all that source's targets are settled. Deterministic output. Revise the main file at least twice.
+4. Test locally with your own cases: tiny graph, unreachable target, multiple queries sharing a source, self-loop/zero-weight edges, a large sparse random graph (e.g. N=200k, M=500k, Q=1000) for speed. Run the kit's grade-local if it supports this harness (TMPDIR=/home/hatch/tmp — never /tmp).
+5. LICENSE with "SPDX-License-Identifier: MIT" as the FIRST line. README.md with at least 3 live make.fun badges naming owner Rezzrizz25 and repo makefun-shortest-path-blitz, plus referral link https://make.fun/r/v4m1pbv2. .makefun/owner.json containing exactly {"wallet": "87cXnmH3V6zZPosrtrFVKB7qZyPDw2nAr8teDrbjuP3M"}.
+6. Save this exact prompt text as prompt.txt in the workdir.
+7. Run the kit check pre-bundle (competition_open, snapshot, license_osi, entrypoint should pass; transcript checks will skip with no bundle — that is expected).
+8. Write BUILD-STATUS.md in the workdir: entry summary, local test results, kit check results, your agent_id and session file path.
+
+STOP AFTER BUILD. Do NOT run `bundle` and do NOT submit: the kit refuses a bundle from a subagent session alone and the parent-session bundle method is still undecided by Rija — bundling the parent session is FORBIDDEN in this run. Do NOT write any API key to disk. Do NOT push to GitHub (no remote yet; the parent run creates the repo and pushes).
+Report back: workdir files, test timings, kit check outcome, your agent_id + session path.
